@@ -27,6 +27,10 @@
         "type": "topic",
         "description": "Posts about the PowerShell scripting language, commonly found on the Windows operating system."
     },
+    "project": {
+        "type": "type",
+        "description": "Posts about things I've made personally, showing off their features or design motivation."
+    },
     "reference": {
         "type": "type",
         "description": "Posts detailing large blocks of reference information."
