@@ -1,21 +1,34 @@
 ---
 title: "Snippet: Backing Up Files in Fish"
 date: "2026-09-29"
-description: "A post with a fish function for easily backing up files locally with an appended date."
+edited: "2026-11-26"
+description:
+    "A post with a fish function for easily backing up files locally with an
+    appended date."
 tags:
     - fish
     - snippets
 ---
 
 Welcome back to snippets, the series where I share small scripts or commands.
-Since this snippet is for the Fish Shell, if you want it to be available
-everywhere, open your fish config file at `~/.config/fish/config.fish`, and add
-it there.
+Since this snippet is for the Fish Shell, if you want to make it available
+everywhere, you can either add it directly to your config (in
+`~/.config/fish/config.fish`), or put it the file
+`~/.config/fish/functions/bak.fish`.
+
+> **Note**: If you do put it in `~/.config/fish/functions`, it's important that
+> the file matches the name of the function! Fish doesn't automatically load
+> every file in `functions`; instead, it will load the file when you reference
+> the file's name. If the filename and function name don't match, the function
+> will be "missing" until you try to call the filename (which then won't
+> actually be a function).
 
 ---
 
 Today's snippet is a quick way to backup files and folders to a date marked
-file. If you've seen my post about [Dating old files](/20231210-lifetip-dateoldfiles/), this should make it a lot easier!
+file. If you've seen my post about
+[Dating old files](/20231210-lifetip-dateoldfiles/), this should make it a lot
+easier!
 
 In a nutshell, this function will copy (or optionally, move) a file to its same
 name with the current date and a new `.bak` extension. For example:
@@ -30,8 +43,8 @@ myfile.txt myfile.txt.20260929.bak
 ```
 
 Pretty useful for keeping a quick temporary copy while you do something. If you
-want more persistant or resilient history, I'd recommend a proper Version Control
-System like Git.
+want more persistant or resilient history, I'd recommend a proper Version
+Control System like Git.
 
 ```sh copy
 function bak --description "Duplicates files, renaming while doing so"
