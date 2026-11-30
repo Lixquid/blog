@@ -66,15 +66,19 @@ uuid: >
     A UUID uniquely identifying the post. Used for permalinks or
     cross-referencing.
 post: >
-    String. Mandatory.
+    String, or Array of Strings. Mandatory.
 
     The contents of the post, formatted with Markdown. Usually written as a YAML
     folded block scalar (`>`).
 
     The post can contain hashtags; a literal hash `#` followed by a sequence of
     upper / lowercase letters, numbers, and underscores. For maximum
-    compatibility, use a space before the hash and avoid any other characters
-    before terminating the hashtag with a space.
+    compatibility, use a space before the hash and only use . , ! or a space to
+    terminate a hashtag.
+
+    Posts should be less than 280 characters. For posts longer than that, split
+    it into an array of posts that are each less than 280 characters. Try to
+    split at sentence boundaries to avoid awkward cutoffs.
 ```
 
 Entries which do not match this schema cause a build error rather than being

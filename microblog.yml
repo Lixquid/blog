@@ -12,17 +12,21 @@
       to go to the end, Ctrl-W to delete the last word.
 - date: "2026-10-08T10:53:21+01:00"
   uuid: b1a5e595-0da1-4acd-acf9-e3d773db8db2
-  post: >
-      It'd be nice if it was possible to keep some branches or refs in a git
-      repo private instead of pushing everything to the "main" public repo. I
-      wonder if there's a way to automatically create a git repo (or repos) that
-      would work as an extra remote that is for private publishing, then
-      autoconfigure refspecs to restrict branches to the public repo.
+  post:
+      - >
+          It'd be nice if it was possible to keep some branches or refs in a
+          #git repo private instead of pushing everything to the "main" public
+          repo.
+      - >
+          I wonder if there's a way to automatically create a git repo (or
+          repos) that would work as an extra remote that is for private
+          publishing, then autoconfigure refspecs to restrict branches to the
+          public repo.
 - date: "2026-10-08T00:38:47+01:00"
   uuid: ec543d51-72ae-403c-8594-fd74c914da41
   post: >
-      If you've `cd`'d somewhere, you can return to the directory you were in
-      previously with `cd -`. This works for `git checkout -` as well!
+      If you've `cd`'d somewhere on #unix, you can return to the directory you
+      were in previously with `cd -`. This works for `git checkout -` as well!
 - date: "2025-12-11T15:38:37+01:00"
   uuid: dba789ec-5eb2-4a52-9712-2a20fee88af6
   post: >
@@ -82,9 +86,8 @@
   post: >
       By default #sqlite will immediately fail with `SQLITE_BUSY` if you try to
       write to a database that's already in use. You can instead make it wait
-      and continually retry by setting `PRAGMA busy_timeout=5000;` (this sets
-      the timeout to 5 seconds). Read more:
-      https://sqlite.org/pragma.html#pragma_busy_timeout
+      and continually retry by setting `PRAGMA busy_timeout=5000;` (5s). Read
+      more: https://sqlite.org/pragma.html#pragma_busy_timeout
 - date: "2024-10-02T05:08:43+01:00"
   uuid: 7e7efcce-a075-4882-92ab-71574dcb79ac
   post: >
@@ -100,12 +103,14 @@
       foreign_keys=true;`.
 - date: "2024-10-02T10:31:13+01:00"
   uuid: 41a70405-d76f-4324-ad78-adf33cf35235
-  post: >
-      If you're storing a lot of large binary data in #sqlite, consider
-      increasing the page size with `PRAGMA page_size=32768;` (this sets the
-      page size to 32KB). Note that reads and writes always happen in page-sized
-      chunks, so reads will be faster but writes will be slower. Read more:
-      https://sqlite.org/pragma.html#pragma_page_size
+  post:
+      - >
+          If you're storing a lot of large binary data in #sqlite, consider
+          increasing the page size with `PRAGMA page_size=32768;` (32KB). Read
+          more: https://sqlite.org/pragma.html#pragma_page_size
+      - >
+          Note that reads and writes always happen in page-sized chunks, so
+          reads will be faster but writes will be slower.
 - date: "2024-10-02T08:32:37+01:00"
   uuid: 8f803dae-61ae-474a-869f-696537371c10
   post: >
@@ -127,10 +132,12 @@
       `listOf(1,2,3).map(::IntWrapper)`.
 - date: "2024-09-24T17:57:35+01:00"
   uuid: b816d779-1bdf-46fe-9bb9-350f2ddb7dfc
-  post: >
-      Been storing passwords with a weak hash, want to use a stronger one, but
-      don't have access to the plaintext passwords? In addition to rehashing
-      with a stronger algorithm when users log in (and you temporarily have
-      access to the plaintext), you can also hash the weak hash with the
-      stronger algorithm and store that, then check by performing both hashes
-      when users log in.
+  post:
+      - >
+          Been storing passwords with a weak hash, want to use a stronger one,
+          but don't have access to the plaintext passwords? Hash the weaker hash
+          like a password, then hash twice (weaker then stronger) when checking
+          logins.
+      - >
+          Don't forget to rehash with just the stronger algorithm if the login
+          is valid (and you temporarily have access to the plaintext)!
