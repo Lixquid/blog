@@ -47,6 +47,44 @@ conventions:
 - `hidden` is set to `true` so that drafts do not appear in the post index,
   tag pages, or RSS feed.
 
+## Microblog Format
+
+Short-form posts live in a single file, `microblog.yml`, in this directory. The
+file is a YAML list of entries, sorted newest first when rendered regardless of
+the order they appear in the file.
+
+Entry specification:
+
+```yaml
+date: >
+    ISO-8601 String. Mandatory.
+
+    The date the post was published. Recommended to be a full datetime with UTC
+    offset.
+uuid: >
+    String. Mandatory.
+
+    A UUID uniquely identifying the post. Used for permalinks or
+    cross-referencing.
+post: >
+    String. Mandatory.
+
+    The contents of the post, formatted with Markdown. Usually written as a
+    YAML folded block scalar (`>`).
+    
+    The post can contain hashtags; a literal hash `#` followed by a sequence of
+    upper / lowercase letters, numbers, and underscores. For maximum
+    compatibility, use a space before the hash and avoid any other characters
+    before terminating the hashtag with a space.
+```
+
+Entries which do not match this schema cause a build error rather than being
+silently dropped. Folded block scalars keep a single trailing newline, which
+is stripped before rendering.
+
+The microblog is rendered to `/microblog/index.html`, and an RSS 2.0 feed of
+the posts is written to `/microblog/rss.xml`.
+
 ## Blog Post Formatting
 
 Posts are formatted with markdown.
