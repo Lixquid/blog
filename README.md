@@ -37,15 +37,14 @@ hidden: >
 
 ## Draft Posts
 
-Posts that are not yet ready for publication are stored in folders prefixed
-with `DRAFT-` instead of a date, for example `DRAFT-monads`. Drafts use the
-same `index.md` and front-matter format as regular posts, with two
-conventions:
+Posts that are not yet ready for publication are stored in folders prefixed with
+`DRAFT-` instead of a date, for example `DRAFT-monads`. Drafts use the same
+`index.md` and front-matter format as regular posts, with two conventions:
 
 - `date` is set to the sentinel value `"9999-01-01"` so that drafts sort after
   every published post and never appear as the newest post.
-- `hidden` is set to `true` so that drafts do not appear in the post index,
-  tag pages, or RSS feed.
+- `hidden` is set to `true` so that drafts do not appear in the post index, tag
+  pages, or RSS feed.
 
 ## Microblog Format
 
@@ -69,9 +68,9 @@ uuid: >
 post: >
     String. Mandatory.
 
-    The contents of the post, formatted with Markdown. Usually written as a
-    YAML folded block scalar (`>`).
-    
+    The contents of the post, formatted with Markdown. Usually written as a YAML
+    folded block scalar (`>`).
+
     The post can contain hashtags; a literal hash `#` followed by a sequence of
     upper / lowercase letters, numbers, and underscores. For maximum
     compatibility, use a space before the hash and avoid any other characters
@@ -79,11 +78,11 @@ post: >
 ```
 
 Entries which do not match this schema cause a build error rather than being
-silently dropped. Folded block scalars keep a single trailing newline, which
-is stripped before rendering.
+silently dropped. Folded block scalars keep a single trailing newline, which is
+stripped before rendering.
 
-The microblog is rendered to `/microblog/index.html`, and an RSS 2.0 feed of
-the posts is written to `/microblog/rss.xml`.
+The microblog is rendered to `/microblog/index.html`, and an RSS 2.0 feed of the
+posts is written to `/microblog/rss.xml`.
 
 ## Blog Post Formatting
 
@@ -128,8 +127,9 @@ without JavaScript.
 <p>This is a <strong>Demo!</strong></p>
 ```
 
-The demo container is `20em` tall by default. Adding a value with `htmldemo=small`
-renders the same split container at a compact `8em` height instead.
+The demo container is `20em` tall by default. Adding a value with
+`htmldemo=small` renders the same split container at a compact `8em` height
+instead.
 
 ```html htmldemo=small
 <p>This is a <strong>Small Demo!</strong></p>
