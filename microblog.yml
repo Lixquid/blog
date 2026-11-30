@@ -15,8 +15,8 @@
   post: >
       It'd be nice if it was possible to keep some branches or refs in a git
       repo private instead of pushing everything to the "main" public repo. I
-      wonder if there's a way to automatically create a git repo (or repos)
-      that would work as an extra remote that is for private publishing, then
+      wonder if there's a way to automatically create a git repo (or repos) that
+      would work as an extra remote that is for private publishing, then
       autoconfigure refspecs to restrict branches to the public repo.
 - date: 2026-10-08
   uuid: ec543d51-72ae-403c-8594-fd74c914da41
@@ -31,7 +31,9 @@
       I've not had a badge fall out secured with one!
 - date: 2025-12-11
   uuid: 44529cc5-7bcf-4231-bade-eab242736228
-  post: "If your car has a Fuel Indicator (\u26FD) with a triangle next to it (\u25C0 / \u25B6), that arrow indicates on which side the fuel intake is."
+  post:
+      "If your car has a Fuel Indicator (\u26FD) with a triangle next to it
+      (\u25C0 / \u25B6), that arrow indicates on which side the fuel intake is."
 - date: 2025-10-18
   uuid: 99de71e5-c916-4cfc-84fe-82d8dcfdb71f
   post: >
