@@ -1,8 +1,11 @@
 ---
 title: SSH Tunnels
 date: "2023-01-14"
-edited: "2024-03-16"
-description: "A post about SSH local and remote port forwarding for tunnelling network traffic. Perfect for reaching machines on closed local networks via a remote server."
+edited: "2026-12-06"
+description:
+    "A post about SSH local and remote port forwarding for tunnelling network
+    traffic. Perfect for reaching machines on closed local networks via a remote
+    server."
 tags:
     - ssh
 ---
@@ -16,19 +19,18 @@ ssh -fNTR <remote port>:<target host>:<target port> <remote ssh server>
 # Forward traffic from remote port on ssh server to target host's target port
 ```
 
-SSH is probably most commonly used for remotely controlling other computers,
-but did you know you can also use its tunneling to send more than commands? You
-can establish network tunnels that will forward network traffic to/from remote
-servers; perfect if you want to access a machine on a closed local network via
-a public facing machine!
+SSH is probably most commonly used for remotely controlling other computers, but
+did you know you can also use its tunneling to send more than commands? You can
+establish network tunnels that will forward network traffic to/from remote
+servers; perfect if you want to access a machine on a closed local network via a
+public facing machine!
 
-There are two fundamental commands to establish tunnels; `-L` (local
-forwarding) and `-R` (remote forwarding). Local forwarding forwards from _your
-local to a remote_, remote forwarding forwards from _a remote to your local_.
-Simple!
+There are two fundamental commands to establish tunnels; `-L` (local forwarding)
+and `-R` (remote forwarding). Local forwarding forwards from _your local to a
+remote_, remote forwarding forwards from _a remote to your local_. Simple!
 
-Ok, well, not really. Diagrams help the most with this, so I've included some
-to try and break down exactly what the commands are doing.
+Ok, well, not really. Diagrams help the most with this, so I've included some to
+try and break down exactly what the commands are doing.
 
 Before we begin, establishing some terminology will help if you get lost in the
 myriad of servers and targets:
@@ -72,8 +74,8 @@ Some use cases for this:
 
 In this example, the remote machine `10.10.10.1` has a service running on port
 `443` that is blocked by a firewall. Port `8443` is bound to on the local
-machine; any traffic sent to it is forwarded to the remote machine via ssh.
-From there, `sshd` forwards that traffic to `localhost:443`.
+machine; any traffic sent to it is forwarded to the remote machine via ssh. From
+there, `sshd` forwards that traffic to `localhost:443`.
 
 ```
 ┌───────┐      ┌───────────────┐
@@ -97,11 +99,11 @@ ssh -L 8443:localhost:443 10.10.10.1
 └────────┘     └───────────────┘
 ```
 
-In this example, there is a target server `10.10.10.2` that is running a
-service on port `443`, but is on a closed network with the remote server
-`10.10.10.1`. Here, port `8443` is bound on the local machine as before, and
-traffic is forwarded to the remote server. In this case, `sshd` forwards the
-traffic to the target server on port `443`.
+In this example, there is a target server `10.10.10.2` that is running a service
+on port `443`, but is on a closed network with the remote server `10.10.10.1`.
+Here, port `8443` is bound on the local machine as before, and traffic is
+forwarded to the remote server. In this case, `sshd` forwards the traffic to the
+target server on port `443`.
 
 ```
 ssh -L 8443:10.10.10.2:443 10.10.10.1
@@ -124,25 +126,25 @@ ssh -R <remote port>:<target host>:<target port> <remote ssh server>
 ```
 
 Remote forwarding establishes a tunnel to the remote server, then instructs the
-remote ssh to open a port and forward any traffic sent to it to the client.
-From there, it's sent to its target.
+remote ssh to open a port and forward any traffic sent to it to the client. From
+there, it's sent to its target.
 
 While less commonly used than local forwarding, it still has its uses when
 you're inside a closed environment and can't accept any incoming connections.
 Some use cases:
 
-- You're on a NAT-ed network like a home consumer network that doesn't allow
-  any incoming connections, and want to expose a service
+- You're on a NAT-ed network like a home consumer network that doesn't allow any
+  incoming connections, and want to expose a service
 - You're within a closed network and want to grant access to a hidden server
   from a publicly accessible server.
 
 In this example, you have a local service running on port `443` you want to
 expose, but your local machine is inside a closed network that accepts no
 incoming connections. First, a connection is made to the remote server
-`10.10.10.1`, and told to expose port `8443` on the remote machine. Second,
-with the outbound connection still active, any traffic sent to port `8443` on
-the remote server is tunnelled back to the local machine, where ssh forwards it
-to `localhost:443`.
+`10.10.10.1`, and told to expose port `8443` on the remote machine. Second, with
+the outbound connection still active, any traffic sent to port `8443` on the
+remote server is tunnelled back to the local machine, where ssh forwards it to
+`localhost:443`.
 
 ```
 ssh -R 9000:localhost:443 10.10.10.1
@@ -226,6 +228,34 @@ Some extra flags that are useful when using ssh as a tunnel:
 - `-T`: Disable tty allocation
     - Since no commands are being sent, we don't need a pseudo-terminal
       allocated.
+
+## Server configuration: `sshd_config`
+
+Note that this relies on certain features being enabled on the server's side in
+its `sshd_config` to function; SSH will normally report an error like
+`channel 2: open failed: administratively prohibited: open failed` when local
+forwarding is rejected, or
+`Warning: remote port forwarding failed for listen port 8443` when remote
+forwarding is rejected.
+
+Sshd normally keeps its configuration at `/etc/ssh/sshd_config`.
+
+Here's the most common options that might be blocking you:
+
+- `DisableForwarding no`
+    - Disables the whole feature if it's set to `yes`
+- `AllowTcpForwarding yes`
+    - Usually what's disabled; if `no`, disables all tcp forwarding, breaking
+      both local and remote forwarding.
+    - May also be set to `local` or `remote` to permit only one direction.
+- `GatewayPorts no`
+    - With remote forwarding, `yes` allows the exposed port to bind to all
+      interfaces instead of just loopback; you'll need this if you want other
+      devices to be able to talk to the port you've opened, instead of just the
+      machine the port is on.
+- `PermitOpen` / `PermitListen`
+    - Optionally restricts which `host:port` targets can be forwarded to / from;
+      `any` is the default.
 
 ## Bonus Tip: Reusing an existing connection
 
