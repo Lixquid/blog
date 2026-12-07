@@ -20,13 +20,13 @@
   post: >
       Honestly embarrassing that it took me this long to consider this, but you
       can check the polarity of a magnet you're using for #3DPrinting or
-      whatever with... a regular cheap compass.
+      whatever with... a regular cheap compass. #tip
 - date: "2026-10-17T02:45:30+01:00"
   uuid: d0a248fd-7ad2-4f55-b5db-5ecdbd27ab6a
   post: >
       Some shortcuts I use in #bash that are downright essential and are
       criminally under-reported: Ctrl-A to go to the start of the line, Ctrl-E
-      to go to the end, Ctrl-W to delete the last word.
+      to go to the end, Ctrl-W to delete the last word. #tip
 - date: "2026-10-08T10:53:21+01:00"
   uuid: b1a5e595-0da1-4acd-acf9-e3d773db8db2
   post:
@@ -44,87 +44,90 @@
   post: >
       If you've `cd`'d somewhere on #unix, you can return to the directory you
       were in previously with `cd -`. This works for `git checkout -` as well!
+      #tip
 - date: "2025-12-11T15:38:37+01:00"
   uuid: dba789ec-5eb2-4a52-9712-2a20fee88af6
   post: >
       If you have badges with spikes in the back, and they tend to fall out, you
       can get badge holders that are secured with screws / hex keys. To date,
-      I've not had a badge fall out secured with one!
+      I've not had a badge fall out secured with one! #tip
 - date: "2025-12-11T20:48:35+01:00"
   uuid: 44529cc5-7bcf-4231-bade-eab242736228
   post:
       "If your car has a Fuel Indicator (\u26FD) with a triangle next to it
-      (\u25C0 / \u25B6), that arrow indicates on which side the fuel intake is."
+      (\u25C0 / \u25B6), that arrow indicates on which side the fuel intake is.
+      #tip"
 - date: "2025-10-18T13:02:55+01:00"
   uuid: 99de71e5-c916-4cfc-84fe-82d8dcfdb71f
   post: >
       You can see what ports are in use on a #linux system with `netstat` with
-      `netstat -pln`. Mnemonic: "netstat plan".
+      `netstat -pln`. Mnemonic: "netstat plan". #tip
 - date: "2025-08-11T09:12:10+01:00"
   uuid: 52597260-024c-424c-9622-37c71ef4c9ce
   post: >
       When joining two objects in #blender with a Boolean modifier, to also copy
       materials, the object with the modifier must also have the same materials
-      in its material slots.
+      in its material slots. #tip
 - date: "2025-08-11T05:05:54+01:00"
   uuid: 9615f236-bb79-4538-afa8-8d182e7c6955
   post: >
       You can select only the perimeter, border, outline, or boundary of a
       #blender selection by using Select > Select Loops > Select Boundary Loop.
+      #tip
 - date: "2025-06-19T14:39:25+01:00"
   uuid: 0196cf63-d2f9-4486-81fb-7700609486af
   post: >
       You can detach from an attached #docker container by pressing Ctrl-P, then
       Ctrl-Q. This will leave the container running in the background, like if
-      you had started it with `docker run -d`.
+      you had started it with `docker run -d`. #tip
 - date: "2025-02-28T02:51:58+01:00"
   uuid: 8d19bd53-475e-4fba-9fe1-75928e968778
   post: >
       You can get a calendar on the command line in #unix systems by running
-      `cal`. You can also specify a year with `cal 2025`.
+      `cal`. You can also specify a year with `cal 2025`. #tip
 - date: "2024-12-04T22:50:16+01:00"
   uuid: 4b779866-5fc3-466d-8897-cacb359b5dbb
   post: >
       You can find the common ancestor of two #git commits / branches with `git
-      merge-base <commit1> <commit2>`.
+      merge-base <commit1> <commit2>`. #tip
 - date: "2024-12-04T17:25:29+01:00"
   uuid: a2e06c47-a0db-4f1d-baac-3ea222de352c
   post: >
       In #git, the commit Author is who wrote the code originally, while the
       Committer is the person who applied the commit. Authoring happens before
-      committing, but they can be the same person or at the same time.
+      committing, but they can be the same person or at the same time. #tip
 - date: "2024-12-03T00:31:18+01:00"
   uuid: 4e22d400-83c7-4e1a-a613-4f6d3ce7fcbd
   post: >
       You can find out the default entrypoint for a #docker image by running
-        `docker inspect --format '{{.Config.Entrypoint}}' <image>`.
+        `docker inspect --format '{{.Config.Entrypoint}}' <image>`. #tip
 - date: "2024-10-03T21:10:25+01:00"
   uuid: fa13d9bc-5bd9-4be6-89b5-b1a75829d4bd
   post: >
       By default #sqlite will immediately fail with `SQLITE_BUSY` if you try to
       write to a database that's already in use. You can instead make it wait
       and continually retry by setting `PRAGMA busy_timeout=5000;` (5s). Read
-      more: https://sqlite.org/pragma.html#pragma_busy_timeout
+      more: https://sqlite.org/pragma.html#pragma_busy_timeout #tip
 - date: "2024-10-02T05:08:43+01:00"
   uuid: 7e7efcce-a075-4882-92ab-71574dcb79ac
   post: >
       Avoid completely general util packages or files; more often than not they
       end up as a dumping ground for anything and everything. Instead, try to at
       the very least attach a single theme to them, like `randutil` or
-      `strutil`.
+      `strutil`. #tip
 - date: "2024-10-02T17:16:14+01:00"
   uuid: 0ebab70d-b9e5-414d-898a-7389b01c167c
   post: >
       #sqlite does not actually enforce foreign key constraints by default for
       historical reasons. You can (and should!) enable them by running `PRAGMA
-      foreign_keys=true;`.
+      foreign_keys=true;`. #tip
 - date: "2024-10-02T10:31:13+01:00"
   uuid: 41a70405-d76f-4324-ad78-adf33cf35235
   post:
       - >
           If you're storing a lot of large binary data in #sqlite, consider
           increasing the page size with `PRAGMA page_size=32768;` (32KB). Read
-          more: https://sqlite.org/pragma.html#pragma_page_size
+          more: https://sqlite.org/pragma.html#pragma_page_size #tip
       - >
           Note that reads and writes always happen in page-sized chunks, so
           reads will be faster but writes will be slower.
@@ -134,19 +137,19 @@
       If you've enabled the WAL in #sqlite, you can turn down the synchronous
       commit setting to `normal` via `PRAGMA synchronous=normal;` to make
       `fsync` calls happen only when the WAL is checkpointed. Read more:
-      https://www.sqlite.org/pragma.html#pragma_synchronous
+      https://www.sqlite.org/pragma.html#pragma_synchronous #tip
 - date: "2024-10-02T05:07:29+01:00"
   uuid: dd90252c-32a0-4700-bf27-d7aa0c5b29de
   post: >
       You can get significantly better performance in #sqlite by enabling the
       Write Ahead Log (WAL), via `PRAGMA journal_mode=WAL;`. Read more:
-      https://www.sqlite.org/wal.html
+      https://www.sqlite.org/wal.html #tip
 - date: "2024-10-02T21:37:21+01:00"
   uuid: c78d29cd-a41e-4bf7-acae-12bf41a3930d
   post: >
       You can pass a constructor to a #kotlin method expecting a function by
       putting a `::` in front of the constructor type. For example,
-      `listOf(1,2,3).map(::IntWrapper)`.
+      `listOf(1,2,3).map(::IntWrapper)`. #tip
 - date: "2024-09-24T17:57:35+01:00"
   uuid: b816d779-1bdf-46fe-9bb9-350f2ddb7dfc
   post:
@@ -154,7 +157,7 @@
           Been storing passwords with a weak hash, want to use a stronger one,
           but don't have access to the plaintext passwords? Hash the weaker hash
           like a password, then hash twice (weaker then stronger) when checking
-          logins.
+          logins. #tip
       - >
           Don't forget to rehash with just the stronger algorithm if the login
           is valid (and you temporarily have access to the plaintext)!
