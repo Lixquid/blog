@@ -45,13 +45,13 @@
       If you've `cd`'d somewhere on #unix, you can return to the directory you
       were in previously with `cd -`. This works for `git checkout -` as well!
       #tip
-- date: "2025-12-11T15:38:37+01:00"
+- date: "2025-12-11T15:38:37+00:00"
   uuid: dba789ec-5eb2-4a52-9712-2a20fee88af6
   post: >
       If you have badges with spikes in the back, and they tend to fall out, you
       can get badge holders that are secured with screws / hex keys. To date,
       I've not had a badge fall out secured with one! #tip
-- date: "2025-12-11T20:48:35+01:00"
+- date: "2025-12-11T20:48:35+00:00"
   uuid: 44529cc5-7bcf-4231-bade-eab242736228
   post:
       "If your car has a Fuel Indicator (\u26FD) with a triangle next to it
@@ -80,23 +80,23 @@
       You can detach from an attached #docker container by pressing Ctrl-P, then
       Ctrl-Q. This will leave the container running in the background, like if
       you had started it with `docker run -d`. #tip
-- date: "2025-02-28T02:51:58+01:00"
+- date: "2025-02-28T02:51:58+00:00"
   uuid: 8d19bd53-475e-4fba-9fe1-75928e968778
   post: >
       You can get a calendar on the command line in #unix systems by running
       `cal`. You can also specify a year with `cal 2025`. #tip
-- date: "2024-12-04T22:50:16+01:00"
+- date: "2024-12-04T22:50:16+00:00"
   uuid: 4b779866-5fc3-466d-8897-cacb359b5dbb
   post: >
       You can find the common ancestor of two #git commits / branches with `git
       merge-base <commit1> <commit2>`. #tip
-- date: "2024-12-04T17:25:29+01:00"
+- date: "2024-12-04T17:25:29+00:00"
   uuid: a2e06c47-a0db-4f1d-baac-3ea222de352c
   post: >
       In #git, the commit Author is who wrote the code originally, while the
       Committer is the person who applied the commit. Authoring happens before
       committing, but they can be the same person or at the same time. #tip
-- date: "2024-12-03T00:31:18+01:00"
+- date: "2024-12-03T00:31:18+00:00"
   uuid: 4e22d400-83c7-4e1a-a613-4f6d3ce7fcbd
   post: >
       You can find out the default entrypoint for a #docker image by running
