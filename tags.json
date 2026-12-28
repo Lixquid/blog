@@ -1,4 +1,8 @@
 {
+    "design": {
+        "type": "topic",
+        "description": "Posts about designing things, usually software, but sometimes more."
+    },
     "fish": {
         "type": "topic",
         "description": "Posts about the Fish shell and scripting language, a modern shell for Linux."
